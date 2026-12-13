@@ -1882,10 +1882,9 @@ textarea {
 }
 
 .conciertos-empty-text {
-  font-size: 1rem;
-  color: var(--c-grey-light);
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
+  white-space: normal;   /* permite que el texto baje de línea */
+  max-width: 100%;       /* nunca más ancho que la caja */
+  text-align: center;
 }
 
 .concierto-desc {

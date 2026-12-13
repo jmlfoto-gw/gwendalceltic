@@ -189,7 +189,7 @@ es: {
     tag:         'Agenda',
     title:       'Próximos <em>Conciertos</em>',
     empty_text:  'Ahora mismo no hay fechas confirmadas. Síguenos en redes o suscríbete para ser el primero en enterarte en cuanto se anuncie la próxima gira.',
-    empty_cta:   'Recibir avisos de conciertos',
+    empty_cta:   'Suscríbete para recibir avisos',
     status_disp: 'Entradas disponibles',
     status_agot: 'Entradas agotadas',
     status_prox: 'Próximamente',
