@@ -193,7 +193,7 @@ es: {
     status_disp: 'Entradas disponibles',
     status_agot: 'Entradas agotadas',
     status_prox: 'Próximamente',
-    cta_entradas:'Comprar entradas'
+    cta_entradas:'Comprar entradas',
     status_conf: 'Fecha confirmada · Entrada libre',
     desc_alcala: 'Gwendal vuelve a Alcalá de Henares.',
     cta_info:    'Más información'
