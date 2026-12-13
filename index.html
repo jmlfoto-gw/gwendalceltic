@@ -1296,29 +1296,10 @@
           concierto-status--proximo    (conc.status_prox)
           concierto-status--libre      (conc.status_libre)
         -->
-<!--
-          PLANTILLA — copiar este <article> dentro de .conciertos-grid
-          por cada fecha confirmada. Estados disponibles:
-          concierto-status--disponible (conc.status_disp)
-          concierto-status--agotado    (conc.status_agot)
-          concierto-status--proximo    (conc.status_prox)
-          concierto-status--libre      (conc.status_libre)
-        -->
-        <div class="conciertos-grid">
-          <article class="concierto reveal">
-            <div class="concierto-fecha">
-              <span class="concierto-dia">9</span>
-              <span class="concierto-mes">Octubre</span>
-              <span class="concierto-anio">2026</span>
-            </div>
-            <div class="concierto-info">
-              <span class="concierto-status concierto-status--confirmado" data-i18n="conc.status_conf">Fecha confirmada · Entrada libre</span>
-              <h3 class="concierto-ciudad">Alcalá de Henares, Madrid</h3>
-              <p class="concierto-recinto">Recinto Amurallado del Palacio Arzobispal — VII Festival Celta del Mercado Cervantino</p>
-              <p class="concierto-desc" data-i18n="conc.desc_alcala">Gwendal vuelve a Alcalá de Henares, con su gira del 50 aniversario.</p>
-            </div>
-            <a href="https://www.mercadocervantino.es/Mercado_Cervantino/2026/index.html" class="btn btn-secondary concierto-cta" target="_blank" rel="noopener noreferrer" data-i18n="conc.cta_info">Más información</a>
-          </article>
+          <div class="conciertos-empty reveal">
+          <div class="conciertos-empty-icon" aria-hidden="true">◈</div>
+          <p class="conciertos-empty-text" data-i18n="conc.empty_text">Próximos conciertos por contratar. ¿Quieres llevar a Gwendal a tu festival o sala? Escribe a su management o síguenos en redes para enterarte de las próximas fechas.</p>
+          <a href="#contacto" class="btn btn-secondary" data-i18n="conc.empty_cta">Subscribete para recibir anuncios de los próximos conciertos</a>
         </div>
       </div>
     </section>
