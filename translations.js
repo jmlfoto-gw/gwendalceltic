@@ -10,6 +10,16 @@ window.GW_TRANSLATIONS = {
 ══════════════════════════════════════════════════════════ */
 es: {
   skip: 'Saltar al contenido principal',
+  forms: {
+    sending: 'Enviando...',
+    name_required: 'Por favor, introduce tu nombre',
+    email_invalid: 'Por favor, introduce un email válido',
+    consent_required: 'Debes aceptar las comunicaciones',
+    subject_required: 'Selecciona un asunto',
+    message_min: 'El mensaje debe tener al menos 10 caracteres',
+    send_error: 'Hubo un problema al enviar. Inténtalo de nuevo.',
+    connection_error: 'No se pudo conectar. Comprueba tu conexión a internet.'
+  },
   nav: {
     aria:       'Navegación principal',
     historia:   'Historia',
@@ -291,6 +301,16 @@ es: {
 ══════════════════════════════════════════════════════════ */
 fr: {
   skip: 'Passer au contenu principal',
+  forms: {
+    sending: 'Envoi en cours...',
+    name_required: 'Veuillez saisir votre nom',
+    email_invalid: 'Veuillez saisir une adresse e-mail valide',
+    consent_required: 'Veuillez accepter les communications',
+    subject_required: 'Veuillez sélectionner un objet',
+    message_min: 'Le message doit comporter au moins 10 caractères',
+    send_error: 'Échec de l’envoi. Veuillez réessayer.',
+    connection_error: 'Connexion impossible. Vérifiez votre connexion Internet.'
+  },
   nav: {
     aria:       'Navigation principale',
     historia:   'Histoire',
@@ -474,7 +494,7 @@ fr: {
     status_disp: 'Billets disponibles',
     status_agot: 'Complet',
     status_prox: 'Bientôt',
-    cta_entradas:'Acheter des billets'
+    cta_entradas:'Acheter des billets',
     status_conf: 'Date confirmée · Entrée libre',
     desc_alcala: 'Gwendal revient à Alcalá de Henares.',
     cta_info:    'Plus d\'informations' 
@@ -572,6 +592,16 @@ fr: {
 ══════════════════════════════════════════════════════════ */
 en: {
   skip: 'Skip to main content',
+  forms: {
+    sending: 'Sending...',
+    name_required: 'Please enter your name',
+    email_invalid: 'Please enter a valid email address',
+    consent_required: 'Please accept communications',
+    subject_required: 'Please select a subject',
+    message_min: 'Your message must be at least 10 characters long',
+    send_error: 'There was a problem sending your message. Please try again.',
+    connection_error: 'Could not connect. Please check your internet connection.'
+  },
   nav: {
     aria:       'Main navigation',
     historia:   'History',
@@ -755,7 +785,7 @@ en: {
     status_disp: 'Tickets available',
     status_agot: 'Sold out',
     status_prox: 'Coming soon',
-    cta_entradas:'Buy tickets'
+    cta_entradas:'Buy tickets',
     status_conf: 'Date confirmed · Free entry',
     desc_alcala: 'Gwendal returns to Alcalá de Henares.',
     cta_info:    'More information'

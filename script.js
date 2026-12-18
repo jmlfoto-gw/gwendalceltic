@@ -377,6 +377,11 @@ const initDiscografiaModal = () => {
 
 /* ─── FORMULARIO LIBRO ──────────────────────────────────────── */
 
+const getTranslation = (key) => key.split('.').reduce(
+  (value, part) => value?.[part],
+  window.GW_TRANSLATIONS?.[document.documentElement.lang]
+) ?? key;
+
 const initLibroForm = () => {
   const form    = $('#libro-form');
   const success = $('#form-success');
@@ -394,17 +399,17 @@ const initLibroForm = () => {
     clearErrors(form);
 
     if (!nombre.value.trim()) {
-      showError(nombre, 'Por favor, introduce tu nombre');
+      showError(nombre, getTranslation('forms.name_required'));
       valid = false;
     }
 
     if (!email.value.trim() || !isValidEmail(email.value)) {
-      showError(email, 'Por favor, introduce un email válido');
+      showError(email, getTranslation('forms.email_invalid'));
       valid = false;
     }
 
     if (!consent.checked) {
-      showError(consent, 'Debes aceptar las comunicaciones');
+      showError(consent, getTranslation('forms.consent_required'));
       valid = false;
     }
 
@@ -413,8 +418,13 @@ const initLibroForm = () => {
 
     // Si todo está bien, envía a Formspree
     const submitBtn = form.querySelector('[type="submit"]');
+    const submitLabel = submitBtn.querySelector('[data-i18n]');
+    const originalLabelKey = submitLabel?.dataset.i18n;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
+    if (submitLabel) {
+      submitLabel.dataset.i18n = 'forms.sending';
+      submitLabel.textContent = getTranslation('forms.sending');
+    }
 
     const data = new FormData(form);
 
@@ -432,15 +442,18 @@ const initLibroForm = () => {
           success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       } else {
-        alert('Hubo un problema al enviar. Inténtalo de nuevo.');
+        alert(getTranslation('forms.send_error'));
       }
     })
     .catch(() => {
-      alert('No se pudo conectar. Comprueba tu conexión a internet.');
+      alert(getTranslation('forms.connection_error'));
     })
     .finally(() => {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<span class="btn-icon">◈</span> Avísame del Lanzamiento';
+      if (submitLabel && originalLabelKey) {
+        submitLabel.dataset.i18n = originalLabelKey;
+        submitLabel.textContent = getTranslation(originalLabelKey);
+      }
     });
 
   });
@@ -467,22 +480,22 @@ const initContactoForm = () => {
     clearErrors(form);
 
     if (!nombre.value.trim()) {
-      showError(nombre, 'Por favor, introduce tu nombre');
+      showError(nombre, getTranslation('forms.name_required'));
       valid = false;
     }
 
     if (!email.value.trim() || !isValidEmail(email.value)) {
-      showError(email, 'Por favor, introduce un email válido');
+      showError(email, getTranslation('forms.email_invalid'));
       valid = false;
     }
 
     if (!asunto.value) {
-      showError(asunto, 'Selecciona un asunto');
+      showError(asunto, getTranslation('forms.subject_required'));
       valid = false;
     }
 
     if (!mensaje.value.trim() || mensaje.value.trim().length < 10) {
-      showError(mensaje, 'El mensaje debe tener al menos 10 caracteres');
+      showError(mensaje, getTranslation('forms.message_min'));
       valid = false;
     }
 
@@ -491,8 +504,13 @@ const initContactoForm = () => {
 
     // Si todo está bien, envía a Formspree
     const submitBtn = form.querySelector('[type="submit"]');
+    const submitLabel = submitBtn.querySelector('[data-i18n]');
+    const originalLabelKey = submitLabel?.dataset.i18n;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
+    if (submitLabel) {
+      submitLabel.dataset.i18n = 'forms.sending';
+      submitLabel.textContent = getTranslation('forms.sending');
+    }
 
     const data = new FormData(form);
 
@@ -511,16 +529,19 @@ const initContactoForm = () => {
         }
       } else {
         // Error del servidor
-        alert('Hubo un problema al enviar el mensaje. Inténtalo de nuevo.');
+        alert(getTranslation('forms.send_error'));
       }
     })
     .catch(() => {
       // Error de conexión
-      alert('No se pudo conectar. Comprueba tu conexión a internet.');
+      alert(getTranslation('forms.connection_error'));
     })
     .finally(() => {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<span class="btn-icon">◈</span> Enviar Mensaje';
+      if (submitLabel && originalLabelKey) {
+        submitLabel.dataset.i18n = originalLabelKey;
+        submitLabel.textContent = getTranslation(originalLabelKey);
+      }
     });
 
   });
